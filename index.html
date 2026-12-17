@@ -12,7 +12,8 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/site.css?v=12">
+	<link rel="stylesheet" href="css/site.css?v=13">
+	<link rel="stylesheet" href="css/christmas.css?v=3">
 	<script>
 		try {
 			var theme = localStorage.getItem("carpetplus-theme");
@@ -57,6 +58,27 @@
 				Discord
 			</a>
 		</div>
+
+		<section class="v4-countdown" id="v4-countdown" aria-label="V4 release countdown">
+			<div id="v4-live">
+				<p class="v4-kicker">Christmas update</p>
+				<h2 class="v4-title">V4 release countdown</h2>
+				<div class="v4-units">
+					<div class="v4-unit"><span class="v4-num" id="v4-days">--</span><span class="v4-label">Days</span></div>
+					<div class="v4-unit"><span class="v4-num" id="v4-hours">--</span><span class="v4-label">Hours</span></div>
+					<div class="v4-unit"><span class="v4-num" id="v4-minutes">--</span><span class="v4-label">Minutes</span></div>
+					<div class="v4-unit"><span class="v4-num" id="v4-seconds">--</span><span class="v4-label">Seconds</span></div>
+				</div>
+				<p class="v4-local" id="v4-local"></p>
+			</div>
+			<div id="v4-release" class="v4-released" hidden data-download="" data-video="">
+				<p class="v4-kicker">Christmas update</p>
+				<h2>V4 is officially released</h2>
+				<p class="v4-version">CarpetMod+ V4</p>
+				<p>The V4 build and showcase video will be added here when they are ready.</p>
+				<div class="v4-video-slot">Showcase video goes here.</div>
+			</div>
+		</section>
 
 		<div class="tabs" role="tablist" aria-label="Sections">
 			<button type="button" role="tab" id="tab-download" aria-controls="panel-download" data-tab="download">Download</button>
@@ -427,5 +449,6 @@
 		<p class="fine">Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</p>
 	</footer>
 	<script src="js/site.js?v=9"></script>
+	<script src="js/christmas.js?v=5"></script>
 </body>
 </html>
