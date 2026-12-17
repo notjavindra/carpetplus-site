@@ -179,10 +179,7 @@
 	}
 
 	function reduced() {
-		var rootNode = document.documentElement;
-		if (rootNode.getAttribute("data-motion") === "off") return true;
-		var prefers = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		return prefers && rootNode.getAttribute("data-motion") !== "on";
+		return document.documentElement.getAttribute("data-motion") === "off";
 	}
 
 	function startSnow() {
@@ -197,17 +194,19 @@
 		var running = false;
 
 		function resize() {
-			canvas.width = window.innerWidth;
-			canvas.height = window.innerHeight;
-			var count = Math.max(70, Math.min(150, Math.floor(canvas.width / 9)));
+			var ratio = Math.min(window.devicePixelRatio || 1, 2);
+			canvas.width = Math.floor(window.innerWidth * ratio);
+			canvas.height = Math.floor(window.innerHeight * ratio);
+			ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+			var count = Math.max(110, Math.min(220, Math.floor(window.innerWidth / 7)));
 			flakes = [];
 			for (var i = 0; i < count; i++) flakes.push(makeFlake(true));
 			stars = [];
-			var starCount = Math.max(10, Math.min(22, Math.floor(canvas.width / 80)));
+			var starCount = Math.max(10, Math.min(22, Math.floor(window.innerWidth / 80)));
 			for (var s = 0; s < starCount; s++) {
 				stars.push({
-					x: Math.random() * canvas.width,
-					y: Math.random() * canvas.height * 0.42,
+					x: Math.random() * window.innerWidth,
+					y: Math.random() * window.innerHeight * 0.42,
 					p: Math.random() * Math.PI * 2,
 					r: 1 + Math.random() * 1.6
 				});
@@ -216,9 +215,9 @@
 
 		function makeFlake(anywhere) {
 			return {
-				x: Math.random() * canvas.width,
-				y: anywhere ? Math.random() * canvas.height : -12,
-				r: Math.random() > 0.82 ? 3.4 + Math.random() * 2.4 : 1.4 + Math.random() * 2.2,
+				x: Math.random() * window.innerWidth,
+				y: anywhere ? Math.random() * window.innerHeight : -12,
+				r: Math.random() > 0.72 ? 4.5 + Math.random() * 3.5 : 2.2 + Math.random() * 2.4,
 				speed: 0.45 + Math.random() * 1.7,
 				drift: 0.35 + Math.random() * 1.15,
 				phase: Math.random() * Math.PI * 2,
@@ -241,7 +240,7 @@
 				return;
 			}
 			var light = document.documentElement.getAttribute("data-theme") === "light";
-			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 			stars.forEach(function (star) {
 				var glow = 0.25 + Math.abs(Math.sin(time / 700 + star.p)) * 0.75;
 				ctx.fillStyle = light ? "rgba(186, 148, 64, " + (glow * 0.45) + ")" : "rgba(255, 236, 180, " + glow + ")";
@@ -254,23 +253,21 @@
 				flake.y += flake.speed;
 				flake.x += Math.sin(flake.phase) * flake.drift;
 				flake.rot += flake.spin;
-				if (flake.y > canvas.height + 8) {
+				if (flake.y > window.innerHeight + 8) {
 					flake.y = -10;
-					flake.x = Math.random() * canvas.width;
+					flake.x = Math.random() * window.innerWidth;
 				}
-				if (flake.x < -20) flake.x = canvas.width + 10;
-				if (flake.x > canvas.width + 20) flake.x = -10;
+				if (flake.x < -20) flake.x = window.innerWidth + 10;
+				if (flake.x > window.innerWidth + 20) flake.x = -10;
 				ctx.save();
 				ctx.translate(flake.x, flake.y);
 				ctx.rotate(flake.rot);
-				ctx.strokeStyle = light ? "rgba(90, 116, 140, 0.72)" : "rgba(255, 255, 255, 0.88)";
+				ctx.strokeStyle = light ? "rgba(70, 98, 125, 0.9)" : "rgba(255, 255, 255, 0.95)";
 				ctx.fillStyle = ctx.strokeStyle;
+				ctx.beginPath();
+				ctx.arc(0, 0, flake.r * 0.55, 0, Math.PI * 2);
+				ctx.fill();
 				if (flake.crystal) drawCrystal(ctx, flake.r);
-				else {
-					ctx.beginPath();
-					ctx.arc(0, 0, flake.r, 0, Math.PI * 2);
-					ctx.fill();
-				}
 				ctx.restore();
 			});
 			queued = false;
@@ -278,7 +275,7 @@
 		}
 
 		function drawCrystal(context, radius) {
-			context.lineWidth = Math.max(1, radius * 0.28);
+			context.lineWidth = Math.max(1.4, radius * 0.34);
 			context.beginPath();
 			for (var arm = 0; arm < 6; arm++) {
 				var angle = (Math.PI / 3) * arm;
