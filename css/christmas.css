@@ -290,6 +290,14 @@ body {
 	font-size: 0.86rem;
 }
 
+.v4-demo {
+	display: flex;
+	justify-content: center;
+	margin: 0 0 14px;
+	position: relative;
+	z-index: 5;
+}
+
 .v4-sound-row { text-align: center; margin-top: 12px; }
 
 .v4-sound {

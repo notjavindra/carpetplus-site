@@ -21,11 +21,15 @@
 	var live = document.getElementById("v4-live");
 	var done = document.getElementById("v4-release");
 	var local = document.getElementById("v4-local");
+	var endsAt = RELEASE.getTime();
+	var timer = null;
 	if (local) local.textContent = localLine();
 	mountSound(root);
+	syncCopy();
+	window.addEventListener("hashchange", syncCopy);
 
 	function paint() {
-		var left = RELEASE.getTime() - Date.now();
+		var left = endsAt - Date.now();
 		if (left <= 0) {
 			if (live) live.hidden = true;
 			if (done) {
@@ -48,11 +52,37 @@
 		return false;
 	}
 
-	if (!paint()) {
-		var timer = setInterval(function () {
+	function runTimer() {
+		if (timer) clearInterval(timer);
+		if (paint()) return;
+		timer = setInterval(function () {
 			if (paint()) clearInterval(timer);
 		}, 1000);
 	}
+
+	function syncCopy() {
+		if (location.hash.toLowerCase() !== "#copyofthis") return;
+		if (document.getElementById("v4-demo")) return;
+		var bar = document.createElement("div");
+		bar.className = "v4-demo";
+		bar.id = "v4-demo";
+		var button = document.createElement("button");
+		button.type = "button";
+		button.className = "btn btn-solid";
+		button.textContent = "Start 10 second countdown";
+		button.addEventListener("click", function () {
+			endsAt = Date.now() + 10999;
+			fanfarePlayed = false;
+			if (live) live.hidden = false;
+			if (done) done.hidden = true;
+			runTimer();
+			root.scrollIntoView({ block: "center" });
+		});
+		bar.appendChild(button);
+		root.parentNode.insertBefore(bar, root);
+	}
+
+	runTimer();
 
 	function localLine() {
 		var zone = "your timezone";
