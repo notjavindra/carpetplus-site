@@ -1,6 +1,6 @@
 (function () {
-	// Official release: December 21, 2026, 12:00 PM EST (UTC-5).
-	var RELEASE = new Date("2026-12-21T17:00:00.000Z");
+	// Official release: December 22, 2026, 12:00 PM EST (UTC-5).
+	var RELEASE = new Date("2026-12-22T17:00:00.000Z");
 
 	// Later drop-in:
 	// 1. Set data-download on #v4-release to the jar path, for example downloads/CarpetMod-Plus-V4.jar
@@ -95,7 +95,7 @@
 			minute: "2-digit",
 			timeZoneName: "short"
 		});
-		return "Releasing December 21, 2026 at 12:00 PM EST (your local time: " + when + ", " + zone + ").";
+		return "Releasing December 22, 2026 at 12:00 PM EST (your local time: " + when + ", " + zone + ").";
 	}
 
 	function setNum(id, value) {
