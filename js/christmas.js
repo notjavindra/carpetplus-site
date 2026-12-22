@@ -184,6 +184,11 @@
 	function showV4Downloads() {
 		var choices = document.getElementById("download-version-choices");
 		if (choices) choices.hidden = false;
+		var banner = document.querySelector(".release-banner");
+		if (banner) {
+			banner.src = "images/Carpet-Plus-V4-banner.png";
+			banner.alt = "CarpetMod+ V4";
+		}
 		setText("release-notice-title", "CarpetMod+ V4 is for Minecraft 1.21.11 and 26.4.");
 		var notice = document.getElementById("release-notice-body");
 		if (notice) notice.textContent = "Choose Minecraft 1.21.11 or 26.4, then download the jar for that version.";
