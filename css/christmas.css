@@ -346,6 +346,103 @@ body {
 	background: #000;
 }
 
+.v4-versions {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin: 12px 0 8px;
+}
+
+.v4-versions[hidden] { display: none; }
+
+.v4-versions button {
+	border: 1px solid rgba(230, 197, 106, 0.45);
+	background: rgba(230, 197, 106, 0.08);
+	color: var(--ink);
+	font: inherit;
+	font-weight: 700;
+	padding: 8px 16px;
+	border-radius: 999px;
+	cursor: pointer;
+}
+
+.v4-versions button[aria-pressed="true"] {
+	background: #e6c56a;
+	color: #1a1408;
+}
+
+.v4-req { margin: 0 auto 12px; max-width: 42rem; color: var(--muted); }
+.v4-actions { justify-content: center; }
+
+.v4-theater {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(4, 12, 8, 0.94);
+}
+
+.v4-player {
+	width: min(1100px, 100%);
+	background: #000;
+	border-radius: 16px;
+	overflow: hidden;
+	border: 1px solid rgba(230, 197, 106, 0.45);
+}
+
+.v4-player:fullscreen {
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.v4-player video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	background: #000;
+}
+
+.v4-player:fullscreen video {
+	flex: 1;
+	aspect-ratio: auto;
+	height: auto;
+	object-fit: contain;
+}
+
+.v4-controls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	background: #14281c;
+}
+
+.v4-controls input[type="range"] { flex: 1; min-width: 80px; }
+.v4-controls button {
+	border: 1px solid rgba(230, 197, 106, 0.4);
+	background: rgba(230, 197, 106, 0.1);
+	color: #f4efe4;
+	font: inherit;
+	font-size: 0.82rem;
+	font-weight: 700;
+	padding: 6px 10px;
+	border-radius: 8px;
+	cursor: pointer;
+}
+.v4-controls button:disabled,
+.v4-controls input:disabled { opacity: 0.4; cursor: default; }
+.v4-time { color: #f4efe4; font-size: 0.78rem; white-space: nowrap; }
+
+@media (max-width: 720px) {
+	.v4-controls { flex-wrap: wrap; }
+}
+
 /* Buttons */
 
 .btn { position: relative; overflow: visible; }

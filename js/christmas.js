@@ -2,10 +2,34 @@
 	// Official release: December 22, 2026, 12:00 PM EST (UTC-5).
 	var RELEASE = new Date("2026-12-22T17:00:00.000Z");
 
-	// Later drop-in:
-	// 1. Set data-download on #v4-release to the jar path, for example downloads/CarpetMod-Plus-V4.jar
-	// 2. Set data-video on #v4-release to an mp4 path or a YouTube embed URL.
-	// Leave both empty until those files exist. No stand-in video is shown.
+	var VERSIONS = {
+		"1.21.11": {
+			jar: "downloads/CarpetMod-Plus-V4-1.21.11.jar",
+			file: "CarpetMod-Plus-V4-1.21.11.jar",
+			loader: "0.18.4 – 0.20.1",
+			api: "0.135.1 – 0.141.6",
+			mod: "CarpetMod-Plus-V4-1.21.11",
+			note: "Minecraft 1.21.11. Fabric Loader 0.18.4 up to 0.20.1, Fabric API 0.141.6, and Java 21. Carpet, Crit Fix, Mace Fix, Modify Player Data, and Mannequin Crowd are inside the jar.",
+			install: "Run the installer for Minecraft 1.21.11 and pick a loader from 0.18.4 up to 0.20.1. 0.20.1 is the newest.",
+			mods: "Put Fabric API 0.141.6 and CarpetMod-Plus-V4-1.21.11.jar in .minecraft/mods."
+		},
+		"26.4": {
+			jar: "downloads/CarpetMod-Plus-V4-26.4.jar",
+			file: "CarpetMod-Plus-V4-26.4.jar",
+			loader: "0.20.1",
+			api: "0.170.0+26.4.1",
+			mod: "CarpetMod-Plus-V4-26.4",
+			note: "Minecraft 26.4. Fabric Loader 0.20.1, Fabric API 0.170.0+26.4.1, and Java 25. Carpet is inside the jar.",
+			install: "Run the installer for Minecraft 26.4 and pick Fabric Loader 0.20.1. This build needs Java 25.",
+			mods: "Put Fabric API 0.170.0+26.4.1 and CarpetMod-Plus-V4-26.4.jar in .minecraft/mods."
+		}
+	};
+	var forcePremiere = false;
+	var player = null;
+	var video = null;
+	var unlocked = false;
+	var watchedTime = 0;
+	var chosenVersion = "1.21.11";
 
 	var audio = null;
 	var soundOn = true;
@@ -35,6 +59,8 @@
 			if (done) {
 				done.hidden = false;
 				mountRelease(done);
+				openPremiere(forcePremiere || !alreadyWatched());
+				forcePremiere = false;
 			}
 			if (!fanfarePlayed) {
 				fanfarePlayed = true;
@@ -73,6 +99,8 @@
 		button.addEventListener("click", function () {
 			endsAt = Date.now() + 10999;
 			fanfarePlayed = false;
+			forcePremiere = true;
+			closePremiere();
 			if (live) live.hidden = false;
 			if (done) done.hidden = true;
 			runTimer();
@@ -115,32 +143,233 @@
 	function mountRelease(panel) {
 		if (panel.getAttribute("data-ready") === "true") return;
 		panel.setAttribute("data-ready", "true");
-		var slot = panel.querySelector(".v4-video-slot");
-		var video = panel.getAttribute("data-video");
-		var download = panel.getAttribute("data-download");
-		if (download && !panel.querySelector(".v4-download")) {
-			var link = document.createElement("a");
-			link.className = "btn btn-solid v4-download";
-			link.href = download;
-			link.textContent = "Download CarpetMod+ V4";
-			link.setAttribute("download", "");
-			panel.insertBefore(link, slot);
-		}
-		if (!slot || !video) return;
-		slot.textContent = "";
-		if (/\.mp4($|\?)/i.test(video)) {
-			var file = document.createElement("video");
-			file.controls = true;
-			file.src = video;
-			slot.appendChild(file);
+		bindChoices(document.getElementById("v4-version-choices"));
+		bindChoices(document.getElementById("download-version-choices"));
+		showV4Downloads();
+		buildPlayer(panel.getAttribute("data-video"));
+	}
+
+	function bindChoices(root) {
+		if (!root || root.getAttribute("data-bound") === "true") return;
+		root.setAttribute("data-bound", "true");
+		root.querySelectorAll("button").forEach(function (button) {
+			button.addEventListener("click", function () {
+				applyVersion(button.getAttribute("data-version"));
+			});
+		});
+	}
+
+	function applyVersion(version) {
+		var info = VERSIONS[version];
+		if (!info) return;
+		chosenVersion = version;
+		document.querySelectorAll(".v4-versions button").forEach(function (button) {
+			button.setAttribute("aria-pressed", button.getAttribute("data-version") === version ? "true" : "false");
+		});
+		setText("v4-req", info.note);
+		setLink("v4-download", info);
+		setText("download-title", "Download CarpetMod+ V4");
+		setText("download-badge", "Minecraft " + version);
+		setText("download-sub", info.note);
+		setText("download-mod", info.mod);
+		setText("download-mc", version);
+		setText("download-loader", info.loader);
+		setText("download-api", info.api);
+		setLink("download-jar", info);
+		setText("install-sub", info.note);
+		setText("install-fabric", info.install);
+		setText("install-mods", info.mods);
+	}
+
+	function showV4Downloads() {
+		var choices = document.getElementById("download-version-choices");
+		if (choices) choices.hidden = false;
+		setText("release-notice-title", "CarpetMod+ V4 is for Minecraft 1.21.11 and 26.4.");
+		var notice = document.getElementById("release-notice-body");
+		if (notice) notice.textContent = "Choose Minecraft 1.21.11 or 26.4, then download the jar for that version.";
+		applyVersion(chosenVersion);
+	}
+
+	function setText(id, value) {
+		var node = document.getElementById(id);
+		if (node) node.textContent = value;
+	}
+
+	function setLink(id, info) {
+		var link = document.getElementById(id);
+		if (!link) return;
+		link.href = info.jar;
+		link.setAttribute("download", info.file);
+		link.textContent = "Download for " + chosenVersion;
+	}
+
+	function alreadyWatched() {
+		try { return localStorage.getItem("carpetplus-v4-watched") === "yes"; } catch (e) { return false; }
+	}
+
+	function markWatched() {
+		try { localStorage.setItem("carpetplus-v4-watched", "yes"); } catch (e) {}
+	}
+
+	function buildPlayer(src) {
+		if (player || !src) return;
+		player = document.createElement("div");
+		player.className = "v4-player";
+		video = document.createElement("video");
+		video.src = src;
+		video.playsInline = true;
+		video.setAttribute("playsinline", "");
+		video.preload = "auto";
+		var controls = document.createElement("div");
+		controls.className = "v4-controls";
+		controls.innerHTML = '<button type="button" data-act="play">Play</button>'
+			+ '<input type="range" min="0" max="1000" value="0" aria-label="Video position" disabled>'
+			+ '<span class="v4-time">0:00 / 0:00</span>'
+			+ '<button type="button" data-act="fast" disabled>Fast forward</button>'
+			+ '<button type="button" data-act="full">Full screen</button>'
+			+ '<button type="button" data-act="exit" hidden>Exit</button>';
+		player.appendChild(video);
+		player.appendChild(controls);
+		controls.querySelector('[data-act="play"]').addEventListener("click", function () {
+			if (video.paused) video.play();
+			else video.pause();
+		});
+		controls.querySelector('[data-act="fast"]').addEventListener("click", function () {
+			if (!unlocked) return;
+			video.playbackRate = video.playbackRate === 1 ? 2 : 1;
+			controls.querySelector('[data-act="fast"]').textContent = video.playbackRate === 1 ? "Fast forward" : "2×";
+		});
+		controls.querySelector('[data-act="full"]').addEventListener("click", function () {
+			var box = player;
+			if (document.fullscreenElement) {
+				document.exitFullscreen();
+				return;
+			}
+			if (box.requestFullscreen) box.requestFullscreen();
+			else if (video.requestFullscreen) video.requestFullscreen();
+		});
+		controls.querySelector('[data-act="exit"]').addEventListener("click", dockPlayer);
+		controls.querySelector("input").addEventListener("input", function (event) {
+			if (!unlocked || !video.duration) return;
+			video.currentTime = (Number(event.target.value) / 1000) * video.duration;
+		});
+		video.addEventListener("play", function () { controls.querySelector('[data-act="play"]').textContent = "Pause"; });
+		video.addEventListener("pause", function () { controls.querySelector('[data-act="play"]').textContent = "Play"; });
+		video.addEventListener("timeupdate", function () {
+			var watched = Number(video.getAttribute("data-watched") || "0");
+			if (!unlocked && !video.seeking && video.currentTime > watched) {
+				video.setAttribute("data-watched", String(video.currentTime));
+			}
+			syncControls();
+		});
+		video.addEventListener("seeking", function () {
+			var watched = Number(video.getAttribute("data-watched") || "0");
+			if (unlocked || video.currentTime <= watched + 0.35) return;
+			video.currentTime = watched;
+		});
+		video.addEventListener("ratechange", function () {
+			if (!unlocked && video.playbackRate !== 1) video.playbackRate = 1;
+		});
+		video.addEventListener("ended", unlockPlayer);
+		video.addEventListener("loadedmetadata", syncControls);
+		document.addEventListener("keydown", function (event) {
+			if (unlocked || !video) return;
+			if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "l" || event.key === "j") {
+				event.preventDefault();
+			}
+		});
+	}
+
+	function openPremiere(lock) {
+		if (!player || !video) return;
+		unlocked = !lock;
+		watchedTime = 0;
+		video.setAttribute("data-watched", "0");
+		video.playbackRate = 1;
+		var fast = player.querySelector('[data-act="fast"]');
+		if (fast) fast.textContent = "Fast forward";
+		if (lock) {
+			var theater = document.getElementById("v4-theater");
+			if (!theater) {
+				theater = document.createElement("div");
+				theater.className = "v4-theater";
+				theater.id = "v4-theater";
+				theater.setAttribute("role", "dialog");
+				theater.setAttribute("aria-modal", "true");
+				theater.setAttribute("aria-label", "CarpetMod+ V4 video");
+				document.body.appendChild(theater);
+			}
+			theater.appendChild(player);
+			video.currentTime = 0;
+			setLocked(true);
+			var play = video.play();
+			if (play && play.catch) {
+				play.catch(function () {
+					video.muted = true;
+					video.play().catch(function () {});
+				});
+			}
 			return;
 		}
-		var frame = document.createElement("iframe");
-		frame.src = video;
-		frame.title = "CarpetMod+ V4 showcase";
-		frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-		frame.allowFullscreen = true;
-		slot.appendChild(frame);
+		dockPlayer();
+		setLocked(false);
+	}
+
+	function setLocked(lock) {
+		if (!player) return;
+		var slider = player.querySelector("input");
+		var fast = player.querySelector('[data-act="fast"]');
+		var exit = player.querySelector('[data-act="exit"]');
+		slider.disabled = lock;
+		fast.disabled = lock;
+		exit.hidden = lock;
+	}
+
+	function unlockPlayer() {
+		unlocked = true;
+		markWatched();
+		setLocked(false);
+		syncControls();
+	}
+
+	function dockPlayer() {
+		if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+		var slot = document.getElementById("v4-video-slot");
+		if (slot && player) slot.appendChild(player);
+		var theater = document.getElementById("v4-theater");
+		if (theater) theater.remove();
+	}
+
+	function closePremiere() {
+		if (video) {
+			video.pause();
+			video.currentTime = 0;
+			video.playbackRate = 1;
+		}
+		unlocked = false;
+		watchedTime = 0;
+		if (video) video.setAttribute("data-watched", "0");
+		var theater = document.getElementById("v4-theater");
+		if (theater) theater.remove();
+		var slot = document.getElementById("v4-video-slot");
+		if (slot && player) slot.appendChild(player);
+	}
+
+	function syncControls() {
+		if (!player || !video) return;
+		var slider = player.querySelector("input");
+		var time = player.querySelector(".v4-time");
+		var duration = video.duration || 0;
+		if (slider && duration) slider.value = String(Math.round((video.currentTime / duration) * 1000));
+		if (time) time.textContent = clock(video.currentTime) + " / " + clock(duration);
+	}
+
+	function clock(seconds) {
+		if (!isFinite(seconds)) return "0:00";
+		var whole = Math.floor(seconds);
+		var mins = Math.floor(whole / 60);
+		var secs = whole % 60;
+		return mins + ":" + (secs < 10 ? "0" : "") + secs;
 	}
 
 	function mountSound(section) {

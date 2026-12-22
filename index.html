@@ -13,7 +13,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="css/site.css?v=13">
-	<link rel="stylesheet" href="css/christmas.css?v=5">
+	<link rel="stylesheet" href="css/christmas.css?v=7">
 	<script>
 		try {
 			var theme = localStorage.getItem("carpetplus-theme");
@@ -71,12 +71,20 @@
 				</div>
 				<p class="v4-local" id="v4-local"></p>
 			</div>
-			<div id="v4-release" class="v4-released" hidden data-download="" data-video="">
+			<div id="v4-release" class="v4-released" hidden data-video="videos/carpetmodplus-v4.mp4">
 				<p class="v4-kicker">Christmas update</p>
 				<h2>V4 is officially released</h2>
 				<p class="v4-version">CarpetMod+ V4</p>
-				<p>The V4 build and showcase video will be added here when they are ready.</p>
-				<div class="v4-video-slot">Showcase video goes here.</div>
+				<p>Pick Minecraft 1.21.11 or 26.4.</p>
+				<div class="v4-versions" id="v4-version-choices" role="group" aria-label="Minecraft version">
+					<button type="button" data-version="1.21.11" aria-pressed="true">1.21.11</button>
+					<button type="button" data-version="26.4" aria-pressed="false">26.4</button>
+				</div>
+				<p class="v4-req" id="v4-req"></p>
+				<div class="actions v4-actions">
+					<a class="btn btn-solid v4-download" id="v4-download" href="downloads/CarpetMod-Plus-V4-1.21.11.jar" download="CarpetMod-Plus-V4-1.21.11.jar">Download for 1.21.11</a>
+				</div>
+				<div class="v4-video-slot" id="v4-video-slot"></div>
 			</div>
 		</section>
 
@@ -90,8 +98,8 @@
 		</div>
 
 		<article class="card notice">
-			<h2>CarpetMod-Plus-V3 is for Minecraft 1.21.11.</h2>
-			<p>This mod is <strong>Minecraft 1.21.11</strong> only. Use Fabric Loader 0.18.4 up to 0.20.1 and Fabric API 0.135.1 up to 0.141.6. The download is <strong>CarpetMod-Plus-V3</strong>.</p>
+			<h2 id="release-notice-title">CarpetMod-Plus-V3 is for Minecraft 1.21.11.</h2>
+			<p id="release-notice-body">This mod is <strong>Minecraft 1.21.11</strong> only. Use Fabric Loader 0.18.4 up to 0.20.1 and Fabric API 0.135.1 up to 0.141.6. The download is <strong>CarpetMod-Plus-V3</strong>.</p>
 			<p>If you're still experiencing crashes or issues, it's most likely caused by a mod conflict. Try removing other mods temporarily to identify the issue.</p>
 		</article>
 
@@ -100,30 +108,34 @@
 			<div class="grid grid-main">
 				<article class="card">
 					<div class="card-head">
-						<h2>Download CarpetMod-Plus-V3</h2>
-						<span class="badge">Minecraft 1.21.11</span>
+						<h2 id="download-title">Download CarpetMod-Plus-V3</h2>
+						<span class="badge" id="download-badge">Minecraft 1.21.11</span>
 					</div>
-					<p class="card-sub">This mod is for Minecraft 1.21.11. One jar named CarpetMod-Plus-V3. It already includes Carpet, Carpet Crit Fix, Mace Fix, Modify Player Data, and Mannequin Crowd.</p>
+					<p class="card-sub" id="download-sub">This mod is for Minecraft 1.21.11. One jar named CarpetMod-Plus-V3. It already includes Carpet, Carpet Crit Fix, Mace Fix, Modify Player Data, and Mannequin Crowd.</p>
+					<div class="v4-versions" id="download-version-choices" role="group" aria-label="Minecraft version" hidden>
+						<button type="button" data-version="1.21.11" aria-pressed="true">1.21.11</button>
+						<button type="button" data-version="26.4" aria-pressed="false">26.4</button>
+					</div>
 					<div class="tiles tiles-four">
 						<div class="tile">
 							<p class="tile-label">Mod</p>
-							<p class="tile-value">CarpetMod-Plus-V3</p>
+							<p class="tile-value" id="download-mod">CarpetMod-Plus-V3</p>
 						</div>
 						<div class="tile">
 							<p class="tile-label">Minecraft</p>
-							<p class="tile-value">1.21.11</p>
+							<p class="tile-value" id="download-mc">1.21.11</p>
 						</div>
 						<div class="tile">
 							<p class="tile-label">Fabric Loader</p>
-							<p class="tile-value">0.18.4 – 0.20.1</p>
+							<p class="tile-value" id="download-loader">0.18.4 – 0.20.1</p>
 						</div>
 						<div class="tile">
 							<p class="tile-label">Fabric API</p>
-							<p class="tile-value">0.135.1 – 0.141.6</p>
+							<p class="tile-value" id="download-api">0.135.1 – 0.141.6</p>
 						</div>
 					</div>
 					<div class="actions">
-						<a class="btn btn-solid" href="downloads/CarpetMod-Plus-V3.jar" download="CarpetMod-Plus-V3.jar">Download CarpetMod-Plus-V3</a>
+						<a class="btn btn-solid" id="download-jar" href="downloads/CarpetMod-Plus-V3.jar" download="CarpetMod-Plus-V3.jar">Download CarpetMod-Plus-V3</a>
 						<span class="btn btn-ghost btn-locked" aria-disabled="true" title="Not released yet">
 							<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
 							Modrinth
@@ -133,20 +145,20 @@
 
 				<article class="card">
 					<h2>Install guide</h2>
-					<p class="card-sub">Minecraft 1.21.11. Fabric Loader 0.18.4 up to 0.20.1. Fabric API 0.135.1 up to 0.141.6. The jar is CarpetMod-Plus-V3.</p>
+					<p class="card-sub" id="install-sub">Minecraft 1.21.11. Fabric Loader 0.18.4 up to 0.20.1. Fabric API 0.135.1 up to 0.141.6. The jar is CarpetMod-Plus-V3.</p>
 					<ol class="steps">
 						<li>
 							<span class="check" aria-hidden="true"></span>
 							<div>
 								<p class="step-title">Install Fabric</p>
-								<p class="step-sub">Run the installer for Minecraft 1.21.11 and pick a loader from 0.18.4 up to 0.20.1. 0.20.1 is the newest.</p>
+								<p class="step-sub" id="install-fabric">Run the installer for Minecraft 1.21.11 and pick a loader from 0.18.4 up to 0.20.1. 0.20.1 is the newest.</p>
 							</div>
 						</li>
 						<li>
 							<span class="check" aria-hidden="true"></span>
 							<div>
 								<p class="step-title">Add mods</p>
-								<p class="step-sub">Put a Fabric API from 0.135.1 up to 0.141.6, and CarpetMod-Plus-V3.jar, in .minecraft/mods. This mod is for Minecraft 1.21.11.</p>
+								<p class="step-sub" id="install-mods">Put a Fabric API from 0.135.1 up to 0.141.6, and CarpetMod-Plus-V3.jar, in .minecraft/mods. This mod is for Minecraft 1.21.11.</p>
 							</div>
 						</li>
 						<li>
@@ -448,7 +460,7 @@
 		<p>CarpetMod-Plus-V3 for Minecraft 1.21.11, by Javinplayz and sharpymoney_.</p>
 		<p class="fine">Not an official Minecraft service. Not approved by or associated with Mojang or Microsoft.</p>
 	</footer>
-	<script src="js/site.js?v=9"></script>
-	<script src="js/christmas.js?v=8"></script>
+	<script src="js/site.js?v=10"></script>
+	<script src="js/christmas.js?v=12"></script>
 </body>
 </html>
