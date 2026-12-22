@@ -290,8 +290,8 @@
 				? "Fabric Loader " + loader + " is inside the supported range, 0.18.4 up to 0.20.1."
 				: "Fabric Loader " + loader + " is outside 0.18.4 up to 0.20.1. Use 0.20.1.");
 		}
-		if (minecraft && minecraft !== "1.21.11" && !(Date.now() >= Date.parse("2026-12-22T17:00:00.000Z") && minecraft === "26.4")) {
-			notes.push(Date.now() >= Date.parse("2026-12-22T17:00:00.000Z")
+		if (minecraft && minecraft !== "1.21.11" && !(Date.now() >= Date.parse("2026-12-22T19:00:00.000Z") && minecraft === "26.4")) {
+			notes.push(Date.now() >= Date.parse("2026-12-22T19:00:00.000Z")
 				? "This log is from Minecraft " + minecraft + ". CarpetMod+ V4 is for Minecraft 1.21.11 and 26.4."
 				: "This log is from Minecraft " + minecraft + ". CarpetMod-Plus-V3 is for Minecraft 1.21.11.");
 		}
@@ -335,14 +335,14 @@
 		}
 		if (topic === "fabric") {
 			helpMode = "follow";
-			if (Date.now() >= Date.parse("2026-12-22T17:00:00.000Z")) {
+			if (Date.now() >= Date.parse("2026-12-22T19:00:00.000Z")) {
 				return "CarpetMod+ V4 is for Minecraft 1.21.11 and Minecraft 26.4. Pick the version on the Download tab. 1.21.11 uses Fabric Loader 0.18.4 up to 0.20.1 and Fabric API 0.141.6. 26.4 uses Fabric Loader 0.20.1, Fabric API 0.170.0+26.4.1, and Java 25.\n\nTell me if that still doesn't work.";
 			}
 			return "CarpetMod-Plus-V3 needs Minecraft 1.21.11, Fabric Loader 0.18.4 up to 0.20.1, and Fabric API 0.135.1 up to 0.141.6. Loader 0.20.1 and Fabric API 0.141.6 are the newest. Both downloads are on the Download tab.\n\nTell me if that still doesn't work.";
 		}
 		if (topic === "install") {
 			helpMode = "follow";
-			if (Date.now() >= Date.parse("2026-12-22T17:00:00.000Z")) {
+			if (Date.now() >= Date.parse("2026-12-22T19:00:00.000Z")) {
 				return "Choose Minecraft 1.21.11 or 26.4 on the Download tab. For 1.21.11, install Fabric Loader 0.20.1, then put Fabric API 0.141.6 and CarpetMod-Plus-V4-1.21.11.jar in the mods folder. For 26.4, use Fabric Loader 0.20.1, Fabric API 0.170.0+26.4.1, Java 25, and CarpetMod-Plus-V4-26.4.jar. Launch the Fabric profile.\n\nTell me if that still doesn't work.";
 			}
 			return "Install Fabric for Minecraft 1.21.11 and pick Loader 0.20.1. Put Fabric API 0.141.6 and CarpetMod-Plus-V3.jar in the mods folder. This mod is for Minecraft 1.21.11. Carpet, the Crit Fix, the Mace Fix, Modify Player Data, and Mannequin Crowd are already inside that jar. Launch the Fabric profile.\n\nTell me if that still doesn't work.";
